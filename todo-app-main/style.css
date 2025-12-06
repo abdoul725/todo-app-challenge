@@ -1,0 +1,306 @@
+/*
+    Colors based on a typical style guide structure.
+    Adjust the HSL values based on your specific style-guide.md file.
+*/
+:root {
+    /* Primary Colors - Light Theme */
+    --clr-bg: hsl(0, 0%, 98%); /* Very Light Gray */
+    --clr-bg-item: hsl(0, 0%, 100%); /* White */
+    --clr-text: hsl(235, 19%, 35%); /* Very Dark Grayish Blue */
+    --clr-text-secondary: hsl(236, 9%, 61%); /* Dark Grayish Blue */
+    --clr-border: hsl(233, 11%, 84%); /* Light Grayish Blue */
+    --clr-primary-blue: hsl(220, 98%, 61%); /* Bright Blue */
+    
+    /* Other properties */
+    --app-width: 540px;
+    --box-shadow: 0 35px 50px -15px rgba(194, 195, 214, 0.5); 
+    --font-size: 18px; 
+}
+
+/* Dark Theme Overrides */
+.dark-theme {
+    --clr-bg: hsl(235, 21%, 11%); /* Very Dark Blue */
+    --clr-bg-item: hsl(235, 24%, 19%); /* Very Dark Desaturated Blue */
+    --clr-text: hsl(234, 39%, 85%); /* Light Grayish Blue (hover) */
+    --clr-text-secondary: hsl(233, 14%, 35%); /* Dark Grayish Blue */
+    --clr-border: hsl(237, 14%, 26%); /* Very Dark Grayish Blue */
+    --box-shadow: 0 35px 50px -15px rgba(0, 0, 0, 0.5); 
+}
+
+/* Basic Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    font-family: 'Josefin Sans', sans-serif; /* Use the font from style-guide.md */
+    font-size: var(--font-size);
+    transition: background-color 0.3s;
+}
+
+li {
+    list-style: none;
+}
+/* Header Background Image Styling */
+.main-container {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.header {
+    height: 300px; /* Adjust based on design */
+    padding: 70px 0 0 0;
+    text-align: center;
+    
+    /* Use the dark-mode background image initially */
+    background-image: url('./images/bg-desktop-dark.jpg'); 
+    background-size: cover;
+    background-position: center;
+}
+
+/* For mobile screens, we'll swap the background image */
+@media (max-width: 600px) {
+    .header {
+        height: 200px;
+        background-image: url('./images/bg-mobile-dark.jpg');
+    }
+}
+
+/* If the body has dark-theme class, swap the header image */
+body.dark-theme .header {
+    background-image: url('./images/bg-desktop-dark.jpg');
+}
+body:not(.dark-theme) .header {
+    background-image: url('./images/bg-desktop-light.jpg');
+}
+
+
+/* Main App Container Positioning */
+.todo-app-container {
+    max-width: var(--app-width);
+    margin: -180px auto 0; /* Pulls the app content up into the header area */
+    padding: 0 20px;
+}
+
+@media (max-width: 600px) {
+    .todo-app-container {
+        margin-top: -120px; 
+    }
+}
+/* --- New Todo Input Form Styling --- */
+.todo-input-form {
+    display: flex;
+    align-items: center;
+    background-color: var(--clr-bg-item);
+    border-radius: 5px;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--box-shadow);
+    transition: background-color 0.3s;
+}
+
+/* Custom placeholder for the checkbox look */
+.input-check {
+    height: 20px;
+    width: 20px;
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    margin-right: 20px;
+    flex-shrink: 0; /* Prevents it from shrinking when screen size changes */
+}
+
+/* The actual text input field */
+#new-todo-input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--clr-text);
+    font-size: var(--font-size);
+}
+
+#new-todo-input::placeholder {
+    color: var(--clr-text-secondary);
+}
+/* --- Todo List Wrapper & Item Styling --- */
+.todo-list-wrapper {
+    background-color: var(--clr-bg-item);
+    border-radius: 5px;
+    box-shadow: var(--box-shadow);
+    transition: background-color 0.3s;
+}
+
+#todo-list {
+    padding: 0;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--clr-border);
+    cursor: move; /* Indicates drag-and-drop capability (bonus feature) */
+    transition: background-color 0.3s;
+}
+
+/* Style for the text and checkbox area */
+.todo-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.todo-text {
+    flex-grow: 1;
+    cursor: default;
+}
+
+/* Hide the default browser checkbox */
+.todo-check {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 20px;
+    width: 20px;
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    margin-right: 20px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+/* Custom style when the checkbox is checked/completed */
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--clr-text-secondary);
+}
+
+.todo-item.completed .todo-check {
+    /* Gradient color from style guide for checked state */
+    background: linear-gradient(135deg, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+    border: none; /* Remove border when checked */
+    /* Add the checkmark icon from your images folder */
+    background-image: url('./images/icon-check.svg'); 
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Custom hover state for the unchecked checkbox */
+.todo-check:hover:not(:checked) {
+    border-color: var(--clr-primary-blue); /* Hover effect before checking */
+}
+
+/* Delete Button */
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    opacity: 0; /* Hide by default */
+    transition: opacity 0.3s;
+}
+
+/* Show the delete button on hover over the list item */
+.todo-item:hover .delete-btn {
+    opacity: 1;
+}
+/* --- Todo Controls Bar Styling --- */
+.todo-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    font-size: 14px;
+    color: var(--clr-text-secondary);
+    /* The controls bar is inside the todo-list-wrapper, so no need for border-top */
+}
+
+.items-left {
+    cursor: default;
+}
+
+#clear-completed {
+    background: none;
+    border: none;
+    color: var(--clr-text-secondary);
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#clear-completed:hover {
+    color: var(--clr-text); /* Highlight on hover */
+}
+/* --- Filter Buttons Styling --- */
+.filter-desktop,
+.filter-mobile {
+    display: flex;
+    gap: 15px;
+}
+
+/* Base style for all filter buttons */
+.filter-desktop button,
+.filter-mobile button {
+    background: none;
+    border: none;
+    color: var(--clr-text-secondary);
+    font-weight: 700; /* Bold text */
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.filter-desktop button:hover,
+.filter-mobile button:hover {
+    color: var(--clr-text); /* Hover state based on design */
+}
+
+/* Active filter state - Bright Blue */
+.active-filter {
+    color: var(--clr-primary-blue) !important; 
+}
+/* Initially, hide the mobile filter container */
+.filter-mobile {
+    display: none;
+    justify-content: center;
+    background-color: var(--clr-bg-item);
+    padding: 15px 0;
+    margin-top: 20px;
+    border-radius: 5px;
+    box-shadow: var(--box-shadow);
+}
+
+/* Drag and Drop Info */
+.drag-info {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--clr-text-secondary);
+    font-size: 14px;
+}
+
+/* --- Responsive Layout (Mobile View) --- */
+@media (max-width: 600px) {
+    /* Hide the desktop filter and show the mobile filter */
+    .filter-desktop {
+        display: none;
+    }
+    .filter-mobile {
+        display: flex; /* Override 'display: none' for mobile */
+    }
+
+    /* Move the "Clear Completed" button to the far right of the controls */
+    .todo-controls {
+        justify-content: space-between;
+    }
+}
+/* --- Drag and Drop Style --- */
+.todo-item.dragging {
+    opacity: 0.5; /* Make the dragged item semi-transparent */
+    border: 2px solid var(--clr-primary-blue); /* Optional: add a border highlight */
+}

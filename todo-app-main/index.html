@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <title>Frontend Mentor | Todo App</title>
+    </head>
+<body>
+  <div class="main-container">
+
+    <header class="header">
+        <h1>TODO</h1>
+        <button id="theme-toggle">
+            <img src="./images/icon-sun.svg" alt="Toggle Dark Mode"> 
+        </button>
+    </header>
+
+    <main class="todo-app-container">
+        <form class="todo-input-form">
+            <div class="input-check"></div>
+            <input type="text" id="new-todo-input" placeholder="Create a new todo..." required>
+        </form>
+
+        <div class="todo-list-wrapper">
+            <ul id="todo-list">
+                <li class="todo-item" draggable="true">
+                    <div class="todo-content">
+                        <input type="checkbox" class="todo-check">
+                        <span class="todo-text">Complete the challenge brief</span>
+                    </div>
+                    <button class="delete-btn">
+                        <img src="./images/icon-cross.svg" alt="Delete">
+                    </button>
+                </li>
+            </ul>
+
+            <div class="todo-controls">
+                <span class="items-left"><span id="active-count">3</span> items left</span>
+                
+                <div class="filter-desktop">
+                    <button data-filter="all" class="active-filter">All</button>
+                    <button data-filter="active">Active</button>
+                    <button data-filter="completed">Completed</button>
+                </div>
+                
+                <button id="clear-completed">Clear Completed</button>
+            </div>
+        </div>
+
+        <div class="filter-mobile">
+            <button data-filter="all" class="active-filter">All</button>
+            <button data-filter="active">Active</button>
+            <button data-filter="completed">Completed</button>
+        </div>
+
+        <p class="drag-info">Drag and drop to reorder list</p>
+    </main>
+</div>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
